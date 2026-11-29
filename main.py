@@ -1,20 +1,21 @@
-input("Set a bit-OR turn on. Press Enter.")
-print("5=",bin(5)[2:])
-print("7=",bin(7)[2:])
+input("XOR with 0 gives back the same number.Press Enter")
+print("5^0=",5^0)
+print("9^0=",9^0)
 
-input("Power of 2 if only 1 bit is on. Press Enter")
-n=int(input("Enter a number: "))
-if n>0 and n& (n-1) == 0:
-    print(f"{n} is a power of 2.")
+input("XOR with same number gives output 0.Press Enter.")
+print("5^5=",5^5)
+print("9^9=",9^9)
+
+n=int(input("Enter the number:"))
+print("3^n^3=",3^n^3)
+
+input("XOR number pairs cancel each other, odd remains.Press Enter.")
+print("list=[2,3,4,3,2]")
+print("Odd occuring=2^3^4^3^2=",2^3^4^3^2)
+
+input("XOR all pairs cancel,odd occuring ones remain. Press Enter.")
+n=int(input("Enter the number:"))
+if n&1:
+    print("",n,"binary:",bin(n)[2:],"bit 0 is on")
 else:
-    print(f"{n} is not a power of 2.")
-
-input("First set bit is the rightmost bit that is set. Press Enter.")
-print("5=",bin(5)[2:], "First set bit position is", (5 & -5).bit_length())
-print("4=",bin(4)[2:], "First set bit position is", (4 & -4).bit_length())
-
-input("Bit masking is -one 1 exactly at the position. Press Enter.")
-n=int(input("Enter a number: "))
-k=int(input("Enter a position: "))
-for k in range(4):
-    print(f"Mask for position {k} is {bin(1<<k)[2:]}")
+    print("",n,"binary:",bin(n)[2:],"bit 0 is off")
